@@ -1,0 +1,423 @@
+/* Bodmin & Wadebridge Railway - Archaeological Study 1998 */
+
+:root {
+  --cream: #f5f0e8;
+  --dark: #1a1a1a;
+  --mid: #3a3530;
+  --accent: #6b4c2a;
+  --accent-light: #9b7a52;
+  --border: #c8b89a;
+  --bg-section: #faf7f2;
+  --nav-bg: #2c2420;
+  --nav-text: #e8dcc8;
+  --year-1840: #4a6741;
+  --year-1881: #2a4a6b;
+  --year-1907: #6b3a2a;
+  --year-1998: #4a3a6b;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.75;
+}
+
+/* ── Navigation ─────────────────────────────────────────── */
+
+nav {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-title {
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  padding: 0.85rem 1.5rem 0.85rem 0;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  margin-right: 1rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0;
+}
+
+.nav-links a {
+  display: block;
+  color: var(--nav-text);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 0.65rem;
+  opacity: 0.8;
+  transition: opacity 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  opacity: 1;
+  color: #f0d090;
+}
+
+/* ── Page header ─────────────────────────────────────────── */
+
+.page-header {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+.page-header .subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.4rem;
+  font-weight: normal;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+.page-header .byline {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(232,220,200,0.7);
+  margin-top: 0.75rem;
+}
+
+/* ── Section header ──────────────────────────────────────── */
+
+.section-header {
+  background: linear-gradient(135deg, #3a2e26 0%, #2c2420 100%);
+  color: var(--nav-text);
+  padding: 2.5rem 1.5rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.section-header .section-num {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 0.4rem;
+}
+
+.section-header h1 {
+  font-size: 1.9rem;
+  font-weight: normal;
+}
+
+/* ── Main content layout ─────────────────────────────────── */
+
+.main-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* ── Index / home page ───────────────────────────────────── */
+
+.intro-block {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 2rem 2.5rem;
+  margin: 2.5rem 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+.toc-item {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  color: var(--dark);
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  transition: background 0.15s;
+}
+
+.toc-item:hover {
+  background: #fffbf4;
+}
+
+.toc-num {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: bold;
+  min-width: 1.5rem;
+}
+
+.toc-label {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.toc-item.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ── Map period headings ─────────────────────────────────── */
+
+.period {
+  margin: 2.5rem 0 0.75rem;
+}
+
+.period h2 {
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+}
+
+.period.y1840 h2 { background: var(--year-1840); }
+.period.y1881 h2 { background: var(--year-1881); }
+.period.y1907 h2 { background: var(--year-1907); }
+.period.y1998 h2 { background: var(--year-1998); }
+
+.period h3 {
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+.period.y1840 h3 { background: var(--year-1840); }
+.period.y1881 h3 { background: var(--year-1881); }
+.period.y1907 h3 { background: var(--year-1907); }
+.period.y1998 h3 { background: var(--year-1998); }
+
+/* ── Body text ───────────────────────────────────────────── */
+
+p {
+  margin-bottom: 1.1rem;
+}
+
+.main-content h2 {
+  font-size: 1.35rem;
+  font-weight: normal;
+  margin: 2.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+  color: var(--mid);
+}
+
+.main-content h3 {
+  font-size: 1.1rem;
+  font-weight: normal;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--mid);
+  font-style: italic;
+}
+
+/* Map references inline */
+.mapref {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Photo placeholders */
+.photo-placeholder {
+  display: inline;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: #888;
+  font-style: italic;
+}
+
+/* Footnotes */
+.footnote {
+  font-size: 0.85rem;
+  color: #666;
+  border-top: 1px solid var(--border);
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  font-style: italic;
+}
+
+/* ── Image gallery ───────────────────────────────────────── */
+
+.image-gallery {
+  margin: 2.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.image-gallery.single {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+}
+
+.image-gallery.two-col {
+  grid-template-columns: 1fr 1fr;
+}
+
+figure {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  color: #555;
+  line-height: 1.4;
+  border-top: 1px solid var(--border);
+  background: var(--bg-section);
+}
+
+figcaption .source {
+  display: block;
+  font-size: 0.72rem;
+  color: #999;
+  margin-top: 0.2rem;
+  font-style: italic;
+}
+
+/* ── Full-width image section ────────────────────────────── */
+
+.image-section {
+  background: #2c2420;
+  padding: 2rem 0;
+  margin: 3rem calc(-50vw + 50%);
+}
+
+/* ── Quote / callout block ───────────────────────────────── */
+
+.callout {
+  background: var(--bg-section);
+  border-left: 4px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* ── Section nav footer ──────────────────────────────────── */
+
+.section-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.section-nav a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+.section-nav a:hover {
+  text-decoration: underline;
+}
+
+.section-nav .prev::before { content: '← '; }
+.section-nav .next::after  { content: ' →'; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 680px) {
+  html { font-size: 15px; }
+
+  .page-header h1 { font-size: 1.7rem; }
+  .section-header h1 { font-size: 1.4rem; }
+
+  .toc-grid { grid-template-columns: 1fr; }
+  .image-gallery.two-col { grid-template-columns: 1fr; }
+
+  .nav-title { display: none; }
+  .nav-links a { padding: 0.7rem 0.5rem; font-size: 0.68rem; }
+
+  .main-content { padding: 2rem 1.25rem 4rem; }
+}
+
+/* ── Print ───────────────────────────────────────────────── */
+
+@media print {
+  nav { display: none; }
+  .section-nav { display: none; }
+  body { font-size: 12pt; }
+  .page-header, .section-header { color: #000; background: none; border: none; }
+}
